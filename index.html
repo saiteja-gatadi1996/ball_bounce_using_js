@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+
+<head>
+ <meta charset="utf-8" />
+ <title>Bouncing Ball - 30fps</title>
+ <style>
+  body {
+   background: #0f172a;
+  }
+
+  .stage {
+   position: relative;
+   width: 500px;
+   height: 450px;
+   border-radius: 16px;
+   background: rgba(255, 255, 255, 0.06);
+   border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .ground {
+   position: absolute;
+   left: 0;
+   right: 0;
+   bottom: 60px;
+   height: 2px;
+   background: rgba(255, 255, 255, 0.25);
+  }
+
+  .ball {
+   position: absolute;
+   left: 80px;
+   bottom: 60px;
+   /* resting on ground line */
+   width: 48px;
+   height: 48px;
+   border-radius: 50%;
+   background: radial-gradient(circle at 30% 30%, #fff, #60a5fa 40%, #2563eb);
+   will-change: transform;
+   /* hint for compositor optimization */
+   transform: translateY(0);
+  }
+
+  .label {
+   position: absolute;
+   top: 14px;
+   left: 14px;
+   color: rgba(255, 255, 255, 0.75);
+   font-size: 14px;
+  }
+ </style>
+</head>
+
+<body>
+ <div class="stage">
+  <div class="label">2s bounce • 300px height • 30fps (rAF throttled)</div>
+  <div class="ground"></div>
+  <div class="ball" id="ball"></div>
+ </div>
+
+ <script src="script.js"></script>
+</body>
+
+</html>
